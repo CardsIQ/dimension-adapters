@@ -90,6 +90,20 @@ const configs: Record<string, CuratorConfig> = {
   },
   "armitage": {
     vaults: {
+      [CHAIN.BASE]: {
+        start: '2026-11-23',
+        // Inclusive Base blocks of Superform's PrimaryManagerChanged events for Armitage.
+        superVaults: [
+          { vault: '0x4855b2756910b7525d5b466292c394669ee74e7e', startBlock: 61347574 }, // AMZN
+          { vault: '0xc63374bf46d7a9654a96b14a3dc363c92b26d5a3', startBlock: 61694010 }, // META
+          { vault: '0x7778192c7e2c22a27c63d63485699888148d5919', startBlock: 61694010 }, // MSFT
+          { vault: '0x301a1ceb684d62833101b373ab6c395349b24033', startBlock: 62127019 }, // AAPL
+          { vault: '0x02b12a394f0a98b80e53d85f6831041932f1b621', startBlock: 62127019 }, // SPCX
+          { vault: '0xaf0edf09ec7f9357292f6bc6445a09aa84a31fa7', startBlock: 62560754 }, // TSLA
+          { vault: '0x363600ac7173e8d91bcfee68d711bb93e992c110', startBlock: 62560754 }, // GOOGL
+          { vault: '0xc441a2cc3a528b6312740448a70cc4d40f4d7bfc', startBlock: 62987538 }, // NVDA
+        ],
+      },
       [CHAIN.ETHEREUM]: {
         // Armitage by Wintermute, verified curator on api.morpho.org.
         // Morpho VaultV2s, so fee() reverts and performanceFee() is the fee source.
@@ -155,6 +169,13 @@ const configs: Record<string, CuratorConfig> = {
       },
     },
   },
+  "birch-hill": {
+    vaults: {
+      [CHAIN.BASE]: {
+        morphoVaultOwners: ['0xbCC5C59E64B0Ff3a3Ee5eAb74BE7c787A0a438F1'],
+      },
+    },
+  },
   "block-analitica": {
     vaults: {
       [CHAIN.ETHEREUM]: {
@@ -164,6 +185,32 @@ const configs: Record<string, CuratorConfig> = {
       // resolved by the moonwell-vaults owner below, so both entries booked the
       // same fees. Morpho's API also reports their curator as Anthias Labs, not
       // Block Analitica.
+    },
+  },
+  "borro": {
+    breakdownFees: true,
+    vaults: {
+      [CHAIN.ROBINHOOD]: {
+        // CreateVaultV2 owners of the "Borro" vaults; all are owned and curated by Borro's Safe 0x8A22d6e75e9427b9D57e42a7984200029e7E173C
+        morphoVaultV2Owners: [
+          '0x82c33e1c6Ef8d4704d0AD064585D1FB4f83681E6',
+          '0x04b67bF99bf4C2803F38a1351A861Fc8A1f72010',
+          '0xEaafD8341A6Ae130Fa7c159Caf4cCe5485bD7D66',
+          '0x2cc762A8AA099d3EFD04A65d99CB7f324Ee7bD7C',
+        ],
+        start: '2026-10-05',
+      },
+    },
+  },
+  "cassa": {
+    vaults: {
+      [CHAIN.ETHEREUM]: {
+        euler: [
+          '0xBc79C4DA0452152D2C329ADE328C79705a964CEE',
+          '0x61332fE07Ee0faa8a087ba00f43d581871441139',
+          '0x6876374E4AC054bfCA389109570Ae15b4d25e279',
+        ],
+      },
     },
   },
   "clearstar": {
@@ -217,6 +264,13 @@ const configs: Record<string, CuratorConfig> = {
           '0x53184aDaBF312b490BF1EbcFdC896FEfF6019a14', // Core FXRP on Mystic
         ],
         start: '2026-02-02',
+      },
+    },
+  },
+  "cozy-v3": {
+    vaults: {
+      [CHAIN.ETHEREUM]: {
+        eulerVaultOwners: ['0xd7E606CB833fEdB224CA2360477C7519898d187B'],
       },
     },
   },
@@ -356,6 +410,15 @@ const configs: Record<string, CuratorConfig> = {
       },
     },
   },
+  "longbow": {
+    breakdownFees: true,
+    vaults: {
+      [CHAIN.ROBINHOOD]: {
+        morphoVaultV2Owners: ['0x1bf704707e9F3f407EbC9364fDAeD08C39893770'],
+        start: '2026-08-28',
+      },
+    },
+  },
   "keyrock": {
     vaults: {
       [CHAIN.ETHEREUM]: {
@@ -458,6 +521,13 @@ const configs: Record<string, CuratorConfig> = {
       [CHAIN.BSC]: {
         morpho: ['0xEB4F6FFB1038E1cCa701e7d53083B37ec5b6Ba33'], // Lista/Moolah Pangolins USDT Vault
         start: '2025-05-06',
+      },
+    },
+  },
+  "poppie": {
+    vaults: {
+      [CHAIN.BSC]: {
+        eulerVaultOwners: ['0xf4d92bC8006836132364B355DB9CfF204466ABc3'],
       },
     },
   },
@@ -663,6 +733,17 @@ const configs: Record<string, CuratorConfig> = {
       [CHAIN.HEMI]: {
         morphoVaultOwners: ['0x05c2e246156d37b39a825a25dd08D5589e3fd883', '0xA7dB73F80a173c31A1241Bf97F4452A07e443c6c', '0x7e8195b96bbcFAd0e20243Dcc686D188a827F256'],
         start: '2025-09-13',
+      },
+    },
+  },
+  "stake-dao-curator": {
+    breakdownFees: true,
+    vaults: {
+      [CHAIN.ETHEREUM]: {
+        // Stake DAO governance Safe and deployer
+        morphoVaultOwners: ['0xB0552b6860CE5C0202976Db056b5e3Cc4f9CC765', '0x52ea58f4FC3CEd48fa18E909226c1f8A0EF887DC'],
+        morphoVaultV2Owners: ['0xB0552b6860CE5C0202976Db056b5e3Cc4f9CC765', '0x52ea58f4FC3CEd48fa18E909226c1f8A0EF887DC'],
+        start: '2025-11-05',
       },
     },
   },

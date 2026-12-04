@@ -98,24 +98,6 @@ const builderConfigs: Record<string, BuilderConfig> = {
     },
     breakdownFees: true,
   },
-  "picoswap-perps": {
-    // PicoSwap (https://picoswap.xyz, app https://app.picoswap.xyz, https://x.com/picoswapxyz), a non-custodial
-    // cross-chain swap and trading app. Its Hyperliquid perps page attaches this builder code with a 0.03% fee
-    // (0.05% before 2026-11-20; 0.005% on HIP-3 growth-mode markets); its Hyperliquid spot page charges 0.1% on
-    // sells (picoswap-spot below).
-    // Verifiable: the builder field of PicoSwap orders; the address's Hyperliquid `referral` state (builderRewards);
-    // PicoSwap's signed ownership statement for this address at https://app.picoswap.xyz/treasury (also published as
-    // Basescan Verified Signature https://basescan.org/verifySig/96289).
-    addresses: ["0x943f3e725c23f28fbee838fa30629cce9156365f"],
-    // first day with a file at https://stats-data.hyperliquid.xyz/Mainnet/builder_fills/<address>/<YYYYMMDD>.csv.lz4
-    start: "2026-11-18",
-    methodology: {
-      Volume: "Notional volume of Hyperliquid perpetual trades placed through PicoSwap with its builder code.",
-      Fees: "Builder code fees paid by users on Hyperliquid perpetual trades placed through PicoSwap; excludes Hyperliquid's own trading fees.",
-      Revenue: "Builder code fees on Hyperliquid perpetual trades placed through PicoSwap, all kept by PicoSwap.",
-      ProtocolRevenue: "Builder code fees on Hyperliquid perpetual trades placed through PicoSwap, all kept by PicoSwap.",
-    },
-  },
   "atlasx-perps": {
     // ATLASX (https://atlx.ai, https://x.com/atlasx_ai), a non-custodial iOS and web trading app for Hyperliquid perps.
     // Its Hyperliquid perp orders carry this builder code with a 0.05% fee on top of Hyperliquid's own fees
@@ -1688,6 +1670,40 @@ const builderConfigs: Record<string, BuilderConfig> = {
     },
     breakdownFees: true,
   },
+  "byte-perps": {
+    // BYTE (https://beta.byte.bingo, https://x.com/bytebingo), a non-custodial venue for tokenized
+    // securities and on-chain trading: token launches, bonding-curve/Uniswap V4 spot, and Hyperliquid
+    // perps routed from the same account. Its Hyperliquid perp orders carry this builder code at 5 bps
+    // (VITE_HL_BUILDER_FEE_BPS=5 in the app). Verifiable: the builder field of BYTE orders; the address's
+    // Hyperliquid `referral` state (builderRewards). BYTE has no TVL; fees and volume only.
+    addresses: ["0xCD967256c90B31baB12dfE6701e06C81B1284Bc5"],
+    // first day with a builder_fills file for this address; Hyperliquid keeps roughly the last 15 days
+    start: "2026-11-15",
+    methodology: {
+      Volume: "Notional volume of Hyperliquid perpetual trades (including HIP-3 markets) placed through BYTE with its builder code.",
+      Fees: "Builder code fees (5 bps) paid by users on Hyperliquid perpetual trades placed through BYTE; excludes Hyperliquid's own trading fees and HIP-3 deployer fees.",
+      Revenue: "Builder code fees on Hyperliquid perpetual trades placed through BYTE, all kept by BYTE.",
+      ProtocolRevenue: "Builder code fees on Hyperliquid perpetual trades placed through BYTE, all kept by BYTE.",
+    },
+    breakdownFees: true,
+  },
+  "whenly-perps": {
+    // Whenly (https://whenly.trade, https://x.com/whenly_trade), a self-custodial Hyperliquid trading terminal with
+    // automated trading rules. Users approve a builder fee of up to 0.05% to this address; terminal orders carry 0.025%
+    // on top of Hyperliquid's own fees (spot: sells only).
+    // Verifiable: the builder field of Whenly orders; the address's Hyperliquid `referral` state (builderRewards); it is
+    // the builder address in the app's production bundle and is printed in its docs (https://whenly.trade/docs/enable-trading).
+    addresses: ["0x1dfcd29ed6652e1ac7f445241aafb45430b7e423"],
+    // first day with a builder_fills file for this address
+    start: "2026-11-01",
+    methodology: {
+      Volume: "Notional volume of Hyperliquid perpetual trades (including HIP-3 markets) placed through Whenly with its builder code.",
+      Fees: "Builder code fees paid by users on Hyperliquid perpetual trades placed through Whenly; excludes Hyperliquid's own trading fees and HIP-3 deployer fees.",
+      Revenue: "Builder code fees on Hyperliquid perpetual trades placed through Whenly, paid to Whenly's builder address.",
+      ProtocolRevenue: "Builder code fees on Hyperliquid perpetual trades placed through Whenly, paid to Whenly's builder address.",
+    },
+    breakdownFees: true,
+  },
 };
 
 
@@ -1842,7 +1858,6 @@ const builderMarketListings: Record<string, { builder: string; market: Hyperliqu
   "aura-money-outcome": { builder: "aura-money-perps", market: "outcome", start: "2026-05-04" },
   "aura-money-spot": { builder: "aura-money-perps", market: "spot", start: "2026-03-24" },
   "based-app-spot": { builder: "based-app", market: "spot", start: "2025-07-08" },
-  "picoswap-spot": { builder: "picoswap-perps", market: "spot", start: "2026-11-18" },
   "based-app-outcome": { builder: "based-app", market: "outcome", start: "2026-05-02", deadFrom: "2026-11-04" }, // deprecated by the team, no longer maintained
   // first day with spot fills carrying the code
   "bitso-onchain-spot": { builder: "bitso-onchain-perps", market: "spot", start: "2026-07-28" },
